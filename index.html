@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Attendance Monitoring</title>
+  <link rel="stylesheet" href="https://pyscript.net/latest/pyscript.css" />
+  <script defer src="https://pyscript.net/latest/pyscript.js"></script>
+</head>
+
+<body>
+
+<h2>Attendance Monitoring</h2>
+
+<select id="employee"></select>
+
+<select id="status">
+  <option>Present</option>
+  <option>Outside Office</option>
+  <option>Leave</option>
+  <option>Absent</option>
+</select>
+
+<button py-click="submit_attendance()">Submit</button>
+
+<py-script>
+
+from js import document, fetch
+import json
+
+API = "PASTE_YOUR_WEB_APP_URL_HERE"
+
+def submit_attendance():
+    status = document.getElementById("status").value
+    
+    data = {
+        "date": "2026-02-13",
+        "employeeId": "EMP-001",
+        "fullName": "Juan Dela Cruz",
+        "employmentType": "Regular",
+        "division": "HR",
+        "status": status,
+        "remarks": ""
+    }
+
+    fetch(API, {
+        "method": "POST",
+        "body": json.dumps(data)
+    })
+
+</py-script>
+
+</body>
+</html>
